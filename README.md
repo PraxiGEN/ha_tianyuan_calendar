@@ -1,112 +1,51 @@
-# <img src="custom_components/tianyuan_calendar/brand/icon.png" width="64"> 🌙天元历法 (TianYuan Calendar)
+# <img src="custom_components/tianyuan_calendar/brand/icon.png" width="64"> 天元历法 (TianYuan Calendar)
 
 [![Release](https://img.shields.io/github/v/release/PraxiGEN/ha_tianyuan_calendar)](https://github.com/PraxiGEN/ha_tianyuan_calendar/releases)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PraxiGEN/ha_tianyuan_calendar/blob/main/LICENSE)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Available-blue.svg)](https://www.hacs.xyz/docs/marketplace/)
-![](https://komarev.com/ghpvc/?username=PraxiGEN&color=ff69b4)
+[![Home Assistant 2026.1.0 or newer](https://img.shields.io/badge/Home%20Assistant-2026.1.0%2B-41bdf5.svg)](https://www.home-assistant.io/)
 
-## 天元历法不再仅仅是历法传感器，它是一个深度整合中国传统“天文、术数、医学”的智能引擎。通过真太阳时修正，为用户提供精确的排盘、取穴与卦象预测。
+**天元历法（TianYuan Calendar）** 是深度融合中国传统天文、术数与中医时间医学的 Home Assistant 历法引擎：以真太阳时校准为基准，在本地离线完成农历、节气、八字排盘、周易卦象与子午流注推算。
 
 ## ✨ 核心特性
 
-### 系统使用本地数据库作为数据源，所有逻辑均在本地离线计算完成。
+- 📅 **基础历法**：农历日期、闰月提醒、月相，二十四节气倒计时与精确交节时刻（含物候），法定节假日与调休安排（内置数据），十二时辰宜忌；含天元历法、生日提醒两个日历实体（生日支持公历/农历混合输入）。
+- ☀️ **真太阳时双模式**：按地理经度修正经度偏移与均时差；计算基准模式支持 `系统时间 (ST)` 与 `真太阳时 (TST)` 切换，默认 ST，兼容日常查看与专业排盘两种场景。
+- ☯️ **八字与术数**：四柱八字（五行、纳音、十神、长生十二神、胎元、命宫、身宫）、冲煞、十二天神、东方星宿；小六壬、梅花易数、皇极经世（值年卦 / 动态值月卦）、易经 64 卦详注查阅（实时随动 / 手动检索）。
+- 🌿 **中医时间医学**：子午流注（纳甲法、纳子法、灵龟八法、飞腾八法、迎随补泻）与五运六气（六步气机、年度总览），按真太阳时实时提醒经络循行与开穴。
+- 📚 **专业功能按需开启**：选项内「专业功能」开关（需同时开启天元岐黄与天元术数）开放辅行诀脏腑用药法、伤寒杂病论级联辨证与六爻筮法；不对任何用户设令牌或隐藏口令。
+- 🏠 **本地离线计算**：基于 lunar-python，内置易经详注、辅行诀、伤寒条文与五运六气本地数据库，不访问外部网络。
+- ⚙️ **按需生成与动态清理**：主设备「天元农历」常驻，天元岐黄 / 天元术数子设备由开关按需创建；关闭任一开关自动清理对应实体与注册表记录，不留“幽灵实体”。
+- 🔄 **可调刷新与内置卡片**：刷新频率 1–1440 分钟（默认 1 分钟）；内置 Lunar Card 前端资源开关默认关闭，开启后自动注册卡片资源并随版本刷新缓存。
 
-### 📅 基础历法 (Foundation)
-- **精准农历**：支持完整的农历日期、闰月提醒、月相信息。🌙
-- **二十四节气**：提供节气倒计时、精确交节时刻及物候描述。🍂
-- **法定节假日**：实时同步国家放假安排，包含加班调休提醒、最近节日预报。🏮
-
-### 🔭 天文授时 (Accuracy)  
-- **真太阳时 (TST)**：基于地理经度自动修正均时差，提供真正意义上的“地方时”，是术数推算与子午流注的灵魂。☀️
-
-### ☯️ 术数与预测 (Advanced Shushu)
--  **全功能八字**：显示四柱干支、五行纳音、十神、长生十二神及生肖动合关系（三合/六合/冲刑害破）。🪵
-
-- **周易卦象引擎**：
-    - **梅花易数**：基于实时真太阳时起卦，提供体用分析、卦辞与象曰。
-    - **皇极经世**：精准推算元、会、运、世大周期，并提供值年卦与动态值月卦。
-    - **易经查阅器**：内置64 卦详注库，支持“实时随动”与“手动检索”双模式。
-    - **马前课小六壬**：集成传统“诸葛马前课”，实时推算大安、留连、速喜等即时吉凶。
-    - **六爻筮法**：通过文本实体录入爻象，输出六爻断卦结果（需开启专业功能）。
-
-- **中医时间医学**
-    - **子午流注**：集成纳甲法、纳子法、灵龟八法、飞腾八法、迎随补泻，实时提醒经络循行与开穴建议。🌿
-    - **五运六气**：集成六步气机，年度总览。
-    - **辅行诀与伤寒**：内置《辅行诀脏腑用药法要》与《伤寒杂病论》条文，按脏腑、症状、六经、方剂级联选择后输出对应用药与辨证建议（需开启专业功能）。
-
-### ⚙️ 逻辑化架构
-- **多设备管理**：默认添加天元农历设备，岐黄和术数子设备，可按需开启。
-- **功能全部开放**：所有实体对所有安装用户开放，没有令牌或隐藏口令门控。深度功能（辅行诀、伤寒杂病论、六爻筮法）由选项中的 **「专业功能」** 开关启用，任何用户都可自行打开。
-- **动态清理**：关闭功能开关后，系统会自动清理注册表，不留“幽灵实体”。
-  
 ## 📦 安装
+
+需要 **Home Assistant 2026.1.0** 或更高版本；为确保集成品牌图标正确显示，建议使用 **Home Assistant 2026.3+**。
 
 ### 通过市场安装（推荐）
 
-> 自 Home Assistant **2026.11** 起，HACS 已内置为系统自带的 **市场（Marketplace）**，位于 **设置 > 市场**，无需另行安装。
+> 自 Home Assistant **2026.11** 起，HACS 已内置为系统自带的 **市场（Marketplace）**，位于 **设置 > 市场**；更早版本请先独立安装 [HACS](https://www.hacs.xyz/)。
 
-一键安装：
+[![在 Home Assistant 市场中打开天元历法。](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PraxiGEN&repository=ha_tianyuan_calendar&category=integration)
 
-[![在 Home Assistant 市场中打开 天元历法。](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PraxiGEN&repository=ha_tianyuan_calendar&category=integration)
+或者手动操作：
 
-**或者手动操作：**
+1. 打开 Home Assistant，进入 **设置 > 市场**。
+2. 搜索 **“天元历法”**（或 `TianYuan`）。
+3. 进入详情页,点击 **安装**。
+4. 前往设置 > 设备与服务 > 添加集成，搜索 **天元历法** 并完成配置向导。。
 
-1. 打开 Home Assistant，进入 **设置 > 市场**
-2. 搜索 **“天元历法”**（或 `TianYuan`）
-3. 进入详情页，点击 **安装**
-4. 安装完成后会**直接进入配置向导**，填好经度与刷新频率即可使用
+> 安装或更新后仅在 Home Assistant 提示时重启。
 
-> 安装后**无需重启**：集成带配置向导，安装完成即加载并直接引导你完成配置。只有在更新已安装的集成后，系统才会提示重启（按提示操作即可）。
+## 🔗 更多
 
-### 手动安装（离线/无市场环境）
+- **文档：** [配置与使用指南](md/DOCS.md) | [更新历史](md/CHANGELOG.md)
+- **感谢：** [lunar-python](https://github.com/6tail/lunar-python) 提供的核心历法算法库（作者 [6tail](https://github.com/6tail)）。
+- **贡献：** 欢迎提交 Issues 或 Pull Requests，参与前请阅读 [CONTRIBUTING.md](https://github.com/PraxiGEN/.github/blob/main/CONTRIBUTING.md)。
+- **AI 协作：** 在 AI 编码助手协助下完成开发。
+- **免责声明：** 本集成提供的数据仅供传统文化研究与居家参考使用；涉及中医养生、用药及择日等信息时，请结合专业医师与专业人士建议。
+- **许可：** [MIT](LICENSE)。
 
-1. 下载最新的 Release：
-```yaml
-https://github.com/PraxiGEN/ha_tianyuan_calendar
-```
-2. 解压并将 `custom_components/tianyuan_calendar` 文件夹放入 Home Assistant 的 `custom_components` 目录
-3. 重启 Home Assistant
-4. 前往 **设置 > 设备与服务 > 添加集成**，搜索 **天元历法** 完成配置
+## ⭐ 支持
 
-## 📖 文档导航
-- [🚀 详细配置与使用教程 (DOCS.md)](md/DOCS.md)
-- [📜 版本更新历史 (CHANGELOG.md)](md/CHANGELOG.md)
-
-
-## 🤝 感谢
-
-- 感谢 lunar-python 提供的强大核心算法库。
-- 感谢作者 [6tail](https://github.com/6tail/lunar-javascript) 的开源贡献
-
-## 🤝 贡献
-
-欢迎贡献代码、报告问题或提出功能建议！
-
-1. 提交Issues：报告问题或功能请求
-2. 提交Pull Requests：贡献代码改进
-3. 项目讨论：分享使用经验或建议
-
-## 📄 许可证
-
-本项目基于MIT许可证开源。详情请查看LICENSE文件。
-
-## ❤️ 支持
-
-如果这个项目对您有帮助，请给项目点个Star ⭐！
-
-## 📜 免责声明
-
-本集成提供的数据仅供传统文化研究与居家参考使用。涉及中医养生及择日等信息时，请结合专业建议。
-
----
-
-## 兼容版本: 
-
-- **Home Assistant 2026.1+**
-  
-  本集成最低兼容 HA 2026.1 及以上版本。
-
-- **为确保集成品牌图片正确显示，请选择 Home Assistant 2026.3+**
-  
-  为确保品牌图标能够正确显示，建议使用 HA 2026.3 或更高版本。
-  从 2026.3 起，Home Assistant 引入了 custom_integrations 目录与 Brands Proxy API，自定义集成可以在自身目录中直接包含品牌图片。
+如果它帮到了您，欢迎点个 Star，也欢迎分享给需要的朋友。
